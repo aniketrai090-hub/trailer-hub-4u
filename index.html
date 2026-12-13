@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRAILER HUB 4U</title>
 <style>
 *{box-sizing:border-box}
@@ -10,78 +11,101 @@ body{
  margin:0;background:#080808;color:white;
  font-family:Arial,sans-serif;text-align:center;
 }
-header{padding:45px 15px 25px}
-h1{font-size:32px;color:#ff3030;margin-bottom:10px}
-h2{font-size:22px}
+header{padding:35px 15px}
+h1{color:#ff2929;font-size:30px}
+h2{font-size:23px}
 p{color:#ccc;line-height:1.6}
-.container{
- max-width:500px;margin:25px auto;padding:25px 18px;
-}
+.container{max-width:480px;margin:15px auto;padding:15px}
 .card{
- background:#171717;border:1px solid #333;
- border-radius:15px;padding:25px 18px;
+ background:#171717;border:1px solid #383838;
+ border-radius:18px;padding:25px 18px;
 }
 .btn{
- display:block;text-decoration:none;color:white;
- padding:15px;margin:16px 0;border-radius:9px;
- font-weight:bold;
+ display:block;padding:16px;margin:15px 0;
+ border-radius:10px;text-decoration:none;
+ color:white;font-weight:bold;
 }
 .youtube{background:#e60000}
+.whatsapp{background:#128c4a}
 .continue{background:#a00000}
-.note{font-size:13px;color:#999}
-footer{padding:25px;color:#777;font-size:13px}
+.small{font-size:12px;color:#999}
+footer{padding:25px;color:#777}
 </style>
 </head>
 <body>
 
 <header>
 <h1>TRAILER HUB 4U 🔥</h1>
-<p>Movies • Trailers • Entertainment</p>
+<p>ALL MOVIE 4K</p>
 </header>
 
 <div class="container">
 <div class="card">
-<h2 id="movie">WELCOME TO TRAILER HUB 4U</h2>
-<p>नए मूवी ट्रेलर और मनोरंजन से जुड़ी जानकारी के लिए हमारे YouTube चैनल पर जाएँ।</p>
+
+<h2 id="movie">WELCOME TO ALL MOVIE 4K</h2>
+<p>Latest Movies • Trailers • Entertainment</p>
 
 <a class="btn youtube"
-href="https://youtube.com/@allmovie_4k_an?si=v-x6hpmqNx0nF49e"
+href="https://youtube.com/@allmovie_4k_an"
 target="_blank">
-▶ VISIT OUR YOUTUBE CHANNEL
+▶ SUBSCRIBE ON YOUTUBE
 </a>
 
-<p>आगे बढ़ने के लिए नीचे दिए गए बटन पर क्लिक करें।</p>
+<a class="btn whatsapp"
+href="https://whatsapp.com/channel/0029VaDQsKsIt5rte2kUY90X"
+target="_blank">
+✆ FOLLOW ON WHATSAPP
+</a>
+
+<p>हमारे चैनल को Subscribe और Follow करें। फिर आगे बढ़ने के लिए नीचे क्लिक करें।</p>
 
 <a class="btn continue" id="continue" href="#">
-CONTINUE
+CONTINUE TO MOVIE
 </a>
 
-<p class="note">केवल अधिकृत मूवी और ट्रेलर लिंक ही साझा करें।</p>
+<p class="small">
+Subscribe और Follow स्वैच्छिक हैं।
+सदस्यता की वास्तविक पुष्टि नहीं की जाती।
+</p>
+
 </div>
 </div>
 
 <footer>© 2026 TRAILER HUB 4U</footer>
 
 <script>
-const params = new URLSearchParams(window.location.search);
-const title = params.get("title");
-const destination = params.get("to");
+const params=new URLSearchParams(location.search);
+const title=params.get("title");
+const destination=params.get("to");
 
 if(title){
- document.getElementById("movie").textContent = title;
+ document.getElementById("movie").textContent=title;
 }
+
+const btn=document.getElementById("continue");
 
 if(destination){
  try{
-  const url = new URL(destination);
-  if(url.protocol === "https:" || url.protocol === "http:"){
-   document.getElementById("continue").href = url.href;
+  const url=new URL(destination);
+  if(url.protocol==="https:" || url.protocol==="http:"){
+   btn.href=url.href;
+   btn.target="_blank";
+  }else{
+   btn.addEventListener("click",e=>{
+    e.preventDefault();
+    alert("यह लिंक मान्य नहीं है।");
+   });
   }
- }catch(e){}
+ }catch(e){
+  btn.addEventListener("click",e=>{
+   e.preventDefault();
+   alert("मूवी लिंक सही नहीं है।");
+  });
+ }
 }else{
- document.getElementById("continue").addEventListener("click",function(e){
+ btn.addEventListener("click",e=>{
   e.preventDefault();
-  alert("अभी कोई मूवी लिंक उपलब्ध नहीं है।");
+  alert("अभी इस पोस्ट में मूवी लिंक नहीं जोड़ा गया है।");
  });
 }
 </script>

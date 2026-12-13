@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAILER HUB 4U - Admin</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:500px;margin:auto}
+h1{color:#ff2929;text-align:center}
+.card{
+ background:#171717;padding:20px;
+ border:1px solid #383838;border-radius:15px;
+ margin:18px 0;
+}
+input{
+ width:100%;padding:14px;margin:9px 0;
+ border:1px solid #555;border-radius:8px;
+ background:#222;color:white;font-size:15px;
+}
+button{
+ width:100%;padding:14px;margin:8px 0;
+ border:0;border-radius:8px;
+ background:#b00000;color:white;
+ font-weight:bold;font-size:15px;
+}
+.secondary{background:#444}
+.delete{background:#700000}
+.movie{
+ border:1px solid #444;padding:12px;
+ border-radius:10px;margin:12px 0;
+}
+.movie img{
+ width:100%;max-height:180px;
+ object-fit:contain;border-radius:8px;
+}
+p{color:#ccc;overflow-wrap:anywhere}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>TRAILER HUB 4U 🔥</h1>
+<h2 style="text-align:center">ADMIN PANEL</h2>
+
+<div class="card" id="loginBox">
+<h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">LOGIN</button>
+<p id="loginMessage"></p>
+</div>
+
+<div class="hidden" id="adminBox">
+
+<div class="card">
+<h3 id="formTitle">Add New Movie</h3>
+
+<input id="title" placeholder="Movie Name">
+<input id="poster" placeholder="Poster Image URL">
+<input id="movieUrl" placeholder="Authorized Movie / Trailer URL">
+
+<button id="saveBtn">ADD MOVIE</button>
+<button class="secondary hidden" id="cancelBtn">CANCEL EDIT</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h3>आपकी Movies</h3>
+<div id="movieList">Loading...</div>
+</div>
+
+<button class="secondary" id="logoutBtn">LOGOUT</button>
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ addDoc,
+ getDocs,
+ doc,
+ updateDoc,
+ deleteDoc,
+ serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyB7ofqBxXT7zvXGFA6kZ42pefCFYn3E8VY",
+ authDomain: "trailer-hub-4u.firebaseapp.com",
+ projectId: "trailer-hub-4u",
+ storageBucket: "trailer-hub-4u.firebasestorage.app",
+ messagingSenderId: "454219538491",
+ appId: "1:454219538491:web:9520f34005f49f42693c1e",
+ measurementId: "G-VGFTQGLCMO"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const loginBox = document.getElementById("loginBox");
+const adminBox = document.getElementById("adminBox");
+const message = document.getElementById("message");
+
+let editingId = null;
+
+document.getElementById("loginBtn").onclick = async () => {
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ try {
+  await signInWithEmailAndPassword(auth,email,password);
+  document.getElementById("loginMessage").textContent = "";
+ } catch(error) {
+  document.getElementById("loginMessage").textContent =
+   "Login नहीं हुआ: " + error.message;
+ }
+};
+
+onAuthStateChanged(auth, async (user) => {
+ if(user) {
+  loginBox.classList.add("hidden");
+  adminBox.classList.remove("hidden");
+  await loadMovies();
+ } else {
+  loginBox.classList.remove("hidden");
+  adminBox.classList.add("hidden");
+ }
+});
+
+document.getElementById("saveBtn").onclick = async () => {
+
+ const title = document.getElementById("title").value.trim();
+ const poster = document.getElementById("poster").value.trim();
+ const movieUrl = document.getElementById("movieUrl").value.trim();
+
+ if(!title || !poster || !movieUrl) {
+  message.textContent = "तीनों जानकारी भरें।";
+  return;
+ }
+
+ try {
+  const posterURL = new URL(poster);
+  const movieURL = new URL(movieUrl);
+
+  if(!["https:","http:"].includes(posterURL.protocol) ||
+     !["https:","http:"].includes(movieURL.protocol)) {
+   throw new Error("केवल सही HTTP/HTTPS लिंक डालें।");
+  }
+
+  if(editingId) {
+   await updateDoc(doc(db,"movies",editingId),{
+    title, poster, movieUrl
+   });
+   message.textContent = "Movie Update हो गई!";
+  } else {
+   await addDoc(collection(db,"movies"),{
+    title, poster, movieUrl,
+    createdAt: serverTimestamp()
+   });
+   message.textContent = "Movie Add हो गई!";
+  }
+
+  clearForm();
+  await loadMovies();
+
+ } catch(error) {
+  message.textContent = "Error: " + error.message;
+ }
+};
+
+async function loadMovies() {
+ const list = document.getElementById("movieList");
+ list.textContent = "Loading...";
+
+ try {
+  const snapshot = await getDocs(collection(db,"movies"));
+  list.replaceChildren();
+
+  if(snapshot.empty) {
+   list.textContent = "अभी कोई Movie नहीं है।";
+   return;
+  }
+
+  snapshot.forEach((item) => {
+   const data = item.data();
+
+   const box = document.createElement("div");
+   box.className = "movie";
+
+   const name = document.createElement("h3");
+   name.textContent = data.title || "Untitled Movie";
+
+   const img = document.createElement("img");
+   img.src = data.poster || "";
+   img.alt = data.title || "Movie Poster";
+   img.onerror = () => img.style.display = "none";
+
+   const idText = document.createElement("p");
+   idText.textContent = "Movie ID: " + item.id;
+
+   const link = document.createElement("button");
+   link.textContent = "COPY MOVIE LINK";
+   link.onclick = async () => {
+    const url = "https://aniketrai090-hub.github.io/trailer-hub-4u/?id=" + encodeURIComponent(item.id);
+    try {
+     await navigator.clipboard.writeText(url);
+     link.textContent = "LINK COPIED!";
+    } catch(e) {
+     prompt("इस लिंक को Copy करें:",url);
+    }
+   };
+
+   const edit = document.createElement("button");
+   edit.className = "secondary";
+   edit.textContent = "EDIT";
+   edit.onclick = () => {
+    editingId = item.id;
+    document.getElementById("title").value = data.title || "";
+    document.getElementById("poster").value = data.poster || "";
+    document.getElementById("movieUrl").value = data.movieUrl || "";
+    document.getElementById("formTitle").textContent = "Edit Movie";
+    document.getElementById("saveBtn").textContent = "UPDATE MOVIE";
+    document.getElementById("cancelBtn").classList.remove("hidden");
+    window.scrollTo(0,0);
+   };
+
+   const del = document.createElement("button");
+   del.className = "delete";
+   del.textContent = "DELETE";
+   del.onclick = async () => {
+    if(confirm("क्या यह Movie Delete करनी है?")) {
+     await deleteDoc(doc(db,"movies",item.id));
+     await loadMovies();
+    }
+   };
+
+   box.append(name,img,idText,link,edit,del);
+   list.append(box);
+  });
+
+ } catch(error) {
+  list.textContent = "Error: " + error.message;
+ }
+}
+
+function clearForm() {
+ editingId = null;
+ document.getElementById("title").value = "";
+ document.getElementById("poster").value = "";
+ document.getElementById("movieUrl").value = "";
+ document.getElementById("formTitle").textContent = "Add New Movie";
+ document.getElementById("saveBtn").textContent = "ADD MOVIE";
+ document.getElementById("cancelBtn").classList.add("hidden");
+}
+
+document.getElementById("cancelBtn").onclick = clearForm;
+
+document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+</script>
+</body>
+</html>

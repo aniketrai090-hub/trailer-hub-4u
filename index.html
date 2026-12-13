@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRAILER HUB 4U</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -22,16 +23,24 @@ p{color:#ccc;line-height:1.6}
 }
 .btn{
  display:block;padding:16px;margin:15px 0;
- border-radius:10px;text-decoration:none;
- color:white;font-weight:bold;
+ border:0;border-radius:10px;
+ text-decoration:none;color:white;
+ font-weight:bold;font-size:15px;width:100%;
+ cursor:pointer;
 }
 .youtube{background:#e60000}
 .whatsapp{background:#128c4a}
 .continue{background:#a00000}
 .small{font-size:12px;color:#999}
 footer{padding:25px;color:#777}
+.hidden{display:none}
+.timer{
+ font-size:42px;color:#ff2929;
+ font-weight:bold;margin:20px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -40,40 +49,97 @@ footer{padding:25px;color:#777}
 </header>
 
 <div class="container">
-<div class="card">
+
+<!-- PAGE 1: YOUTUBE -->
+
+<div class="card" id="youtubePage">
 
 <h2 id="movie">WELCOME TO ALL MOVIE 4K</h2>
+
 <p>Latest Movies • Trailers • Entertainment</p>
 
 <a class="btn youtube"
 href="https://youtube.com/@allmovie_4k_an"
-target="_blank">
+target="_blank" rel="noopener">
 ▶ SUBSCRIBE ON YOUTUBE
 </a>
 
+<p>
+हमारे YouTube चैनल पर जाएँ।
+Subscribe करने के बाद वापस इस वेबसाइट पर आएँ।
+</p>
+
+<p class="small">
+वापस आने पर 5 सेकंड का टाइमर चलेगा।
+</p>
+
+</div>
+
+<!-- TIMER PAGE -->
+
+<div class="card hidden" id="timerPage">
+
+<h2>PLEASE WAIT</h2>
+
+<p>अगला पेज तैयार हो रहा है।</p>
+
+<div class="timer" id="timer">5</div>
+
+<p>कृपया प्रतीक्षा करें...</p>
+
+</div>
+
+<!-- PAGE 2: WHATSAPP -->
+
+<div class="card hidden" id="whatsappPage">
+
+<h2>ALL MOVIE 4K</h2>
+
+<p>अब हमारे WhatsApp चैनल को Follow करें।</p>
+
 <a class="btn whatsapp"
 href="https://whatsapp.com/channel/0029VaDQsKsIt5rte2kUY90X"
-target="_blank">
+target="_blank" rel="noopener"
+id="whatsappButton">
 ✆ FOLLOW ON WHATSAPP
 </a>
 
-<p>हमारे चैनल को Subscribe और Follow करें। फिर आगे बढ़ने के लिए नीचे क्लिक करें।</p>
+<p>
+WhatsApp चैनल खोलें और Follow करने के बाद
+वापस इस वेबसाइट पर आएँ।
+</p>
+
+<p class="small">
+Follow करने की वास्तविक पुष्टि वेबसाइट नहीं कर सकती।
+</p>
+
+</div>
+
+<!-- PAGE 3: MOVIE LINK -->
+
+<div class="card hidden" id="moviePage">
+
+<h2>YOUR LINK IS READY</h2>
+
+<p>अब नीचे दिए गए बटन से आगे बढ़ें।</p>
 
 <a class="btn continue" id="continue" href="#">
 CONTINUE TO MOVIE
 </a>
 
 <p class="small">
-Subscribe और Follow स्वैच्छिक हैं।
-सदस्यता की वास्तविक पुष्टि नहीं की जाती।
+केवल अधिकृत मूवी और ट्रेलर लिंक ही साझा करें।
 </p>
 
 </div>
+
 </div>
 
 <footer>© 2026 TRAILER HUB 4U</footer>
 
 <script>
+
+// MOVIE DETAILS
 const params=new URLSearchParams(location.search);
 const title=params.get("title");
 const destination=params.get("to");
@@ -82,33 +148,133 @@ if(title){
  document.getElementById("movie").textContent=title;
 }
 
-const btn=document.getElementById("continue");
+// PAGE ELEMENTS
+const youtubePage=document.getElementById("youtubePage");
+const timerPage=document.getElementById("timerPage");
+const whatsappPage=document.getElementById("whatsappPage");
+const moviePage=document.getElementById("moviePage");
 
+const timerText=document.getElementById("timer");
+const continueBtn=document.getElementById("continue");
+
+let waitingForYouTube=false;
+let waitingForWhatsApp=false;
+let sawHidden=false;
+let timerStarted=false;
+
+// SAFE MOVIE LINK
 if(destination){
  try{
   const url=new URL(destination);
+
   if(url.protocol==="https:" || url.protocol==="http:"){
-   btn.href=url.href;
-   btn.target="_blank";
+   continueBtn.href=url.href;
+   continueBtn.target="_blank";
   }else{
-   btn.addEventListener("click",e=>{
+   continueBtn.addEventListener("click",e=>{
     e.preventDefault();
     alert("यह लिंक मान्य नहीं है।");
    });
   }
  }catch(e){
-  btn.addEventListener("click",e=>{
+  continueBtn.addEventListener("click",e=>{
    e.preventDefault();
    alert("मूवी लिंक सही नहीं है।");
   });
  }
 }else{
- btn.addEventListener("click",e=>{
+ continueBtn.addEventListener("click",e=>{
   e.preventDefault();
   alert("अभी इस पोस्ट में मूवी लिंक नहीं जोड़ा गया है।");
  });
 }
+
+// YOUTUBE CLICK
+const youtubeButton=document.querySelector(".youtube");
+
+youtubeButton.addEventListener("click",()=>{
+ waitingForYouTube=true;
+ sawHidden=false;
+});
+
+// START 5 SECOND TIMER AFTER RETURN
+function startTimer(){
+
+ if(timerStarted || !waitingForYouTube) return;
+
+ timerStarted=true;
+ waitingForYouTube=false;
+
+ youtubePage.classList.add("hidden");
+ timerPage.classList.remove("hidden");
+
+ let seconds=5;
+ timerText.textContent=seconds;
+
+ const interval=setInterval(()=>{
+  seconds--;
+  timerText.textContent=seconds;
+
+  if(seconds<=0){
+   clearInterval(interval);
+   timerPage.classList.add("hidden");
+   whatsappPage.classList.remove("hidden");
+  }
+ },1000);
+}
+
+// DETECT RETURN FROM YOUTUBE
+document.addEventListener("visibilitychange",()=>{
+
+ if(document.hidden){
+  if(waitingForYouTube || waitingForWhatsApp){
+   sawHidden=true;
+  }
+  return;
+ }
+
+ if(sawHidden && waitingForYouTube){
+  startTimer();
+ }
+
+ if(sawHidden && waitingForWhatsApp){
+  waitingForWhatsApp=false;
+  sawHidden=false;
+  whatsappPage.classList.add("hidden");
+  moviePage.classList.remove("hidden");
+ }
+
+});
+
+// ALSO HANDLE BROWSER APP RETURN
+window.addEventListener("blur",()=>{
+ if(waitingForYouTube || waitingForWhatsApp){
+  sawHidden=true;
+ }
+});
+
+window.addEventListener("focus",()=>{
+ if(!sawHidden) return;
+
+ if(waitingForYouTube){
+  startTimer();
+ }else if(waitingForWhatsApp){
+  waitingForWhatsApp=false;
+  sawHidden=false;
+  whatsappPage.classList.add("hidden");
+  moviePage.classList.remove("hidden");
+ }
+});
+
+// WHATSAPP CLICK
+document.getElementById("whatsappButton")
+.addEventListener("click",()=>{
+ waitingForWhatsApp=true;
+ sawHidden=false;
+});
+
 </script>
 
 </body>
 </html>
+

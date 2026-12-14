@@ -9,272 +9,363 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080808;color:white;
- font-family:Arial,sans-serif;text-align:center;
+ margin:0;
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ padding:20px;
 }
-header{padding:35px 15px}
-h1{color:#ff2929;font-size:30px}
-h2{font-size:23px}
-p{color:#ccc;line-height:1.6}
-.container{max-width:480px;margin:15px auto;padding:15px}
+.container{max-width:520px;margin:auto}
+h1{
+ color:#ff2020;
+ font-size:32px;
+ margin-top:65px;
+}
+.brand{
+ color:#aaa;
+ font-size:23px;
+ margin:35px 0 75px;
+}
 .card{
- background:#171717;border:1px solid #383838;
- border-radius:18px;padding:25px 18px;
+ background:#151515;
+ border:1px solid #333;
+ border-radius:18px;
+ padding:25px 18px;
+ margin:20px 0;
 }
-.btn{
- display:block;padding:16px;margin:15px 0;
- border:0;border-radius:10px;
- text-decoration:none;color:white;
- font-weight:bold;font-size:15px;width:100%;
+h2{color:#fff}
+p{color:#ccc;line-height:1.7}
+button{
+ width:100%;
+ padding:15px;
+ margin:10px 0;
+ border:0;
+ border-radius:9px;
+ background:#c00000;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
  cursor:pointer;
 }
-.youtube{background:#e60000}
-.whatsapp{background:#128c4a}
-.continue{background:#a00000}
-.small{font-size:12px;color:#999}
-footer{padding:25px;color:#777}
-.hidden{display:none}
+.secondary{background:#444}
+.hidden{display:none!important}
 .timer{
- font-size:42px;color:#ff2929;
- font-weight:bold;margin:20px;
+ font-size:55px;
+ color:#ff2929;
+ font-weight:bold;
+ margin:25px;
+}
+footer{
+ color:#555;
+ margin-top:65px;
+ font-weight:bold;
+}
+.movie-name{
+ color:#ff2929;
+ font-size:25px;
+ overflow-wrap:anywhere;
 }
 </style>
 </head>
 
 <body>
-
-<header>
-<h1>TRAILER HUB 4U 🔥</h1>
-<p>ALL MOVIE 4K</p>
-</header>
-
 <div class="container">
 
-<!-- PAGE 1: YOUTUBE -->
+<h1>TRAILER HUB 4U 🔥</h1>
+<div class="brand">ALL MOVIE 4K</div>
 
-<div class="card" id="youtubePage">
-
-<h2 id="movie">WELCOME TO ALL MOVIE 4K</h2>
-
-<p>Latest Movies • Trailers • Entertainment</p>
-
-<a class="btn youtube"
-href="https://youtube.com/@allmovie_4k_an"
-target="_blank" rel="noopener">
-▶ SUBSCRIBE ON YOUTUBE
-</a>
-
-<p>
-हमारे YouTube चैनल पर जाएँ।
-Subscribe करने के बाद वापस इस वेबसाइट पर आएँ।
-</p>
-
-<p class="small">
-वापस आने पर 5 सेकंड का टाइमर चलेगा।
-</p>
-
-</div>
+<!-- YOUTUBE PAGE -->
+<section id="youtubePage" class="card">
+<h2>YouTube Subscribe</h2>
+<p>सबसे पहले हमारे YouTube चैनल को Subscribe करें।</p>
+<button id="youtubeButton">SUBSCRIBE ON YOUTUBE</button>
+</section>
 
 <!-- TIMER PAGE -->
+<section id="timerPage" class="card hidden">
+<h2>कृपया प्रतीक्षा करें</h2>
+<p>अगला पेज खुलने में समय बाकी है।</p>
+<div class="timer" id="timerText">5</div>
+<p>आपका अगला पेज तैयार हो रहा है।</p>
+</section>
 
-<div class="card hidden" id="timerPage">
+<!-- WHATSAPP PAGE -->
+<section id="whatsappPage" class="card hidden">
+<h2>WhatsApp Follow</h2>
+<p>हमारे WhatsApp चैनल को Follow करें।</p>
+<button id="whatsappButton">FOLLOW ON WHATSAPP</button>
+</section>
 
-<h2>PLEASE WAIT</h2>
+<!-- MOVIE DETAILS PAGE -->
+<section id="moviePage" class="card hidden">
+<h2>Movie Details</h2>
+<h3 class="movie-name" id="movieTitle">Loading...</h3>
+<p id="movieCategory"></p>
+<p id="movieLanguage"></p>
+<button id="trailerButton" class="secondary hidden">
+WATCH YOUTUBE TRAILER
+</button>
+<button id="continueButton">CONTINUE</button>
+</section>
 
-<p>अगला पेज तैयार हो रहा है।</p>
+<!-- FINAL MOVIE LINK PAGE -->
+<section id="finalPage" class="card hidden">
+<h2>Your Movie Link</h2>
+<h3 class="movie-name" id="finalMovieTitle"></h3>
+<p>नीचे दिए गए बटन से मूवी पोस्ट खोलें।</p>
+<button id="openMovieButton">OPEN MOVIE LINK</button>
+</section>
 
-<div class="timer" id="timer">5</div>
-
-<p>कृपया प्रतीक्षा करें...</p>
-
-</div>
-
-<!-- PAGE 2: WHATSAPP -->
-
-<div class="card hidden" id="whatsappPage">
-
-<h2>ALL MOVIE 4K</h2>
-
-<p>अब हमारे WhatsApp चैनल को Follow करें।</p>
-
-<a class="btn whatsapp"
-href="https://whatsapp.com/channel/0029VaDQsKsIt5rte2kUY90X"
-target="_blank" rel="noopener"
-id="whatsappButton">
-✆ FOLLOW ON WHATSAPP
-</a>
-
-<p>
-WhatsApp चैनल खोलें और Follow करने के बाद
-वापस इस वेबसाइट पर आएँ।
-</p>
-
-<p class="small">
-Follow करने की वास्तविक पुष्टि वेबसाइट नहीं कर सकती।
-</p>
-
-</div>
-
-<!-- PAGE 3: MOVIE LINK -->
-
-<div class="card hidden" id="moviePage">
-
-<h2>YOUR LINK IS READY</h2>
-
-<p>अब नीचे दिए गए बटन से आगे बढ़ें।</p>
-
-<a class="btn continue" id="continue" href="#">
-CONTINUE TO MOVIE
-</a>
-
-<p class="small">
-केवल अधिकृत मूवी और ट्रेलर लिंक ही साझा करें।
-</p>
-
-</div>
-
-</div>
+<section id="errorPage" class="card hidden">
+<h2>Movie नहीं मिली</h2>
+<p id="errorMessage">कृपया सही Movie Link खोलें।</p>
+</section>
 
 <footer>© 2026 TRAILER HUB 4U</footer>
 
-<script>
+</div>
 
-// MOVIE DETAILS
-const params=new URLSearchParams(location.search);
-const title=params.get("title");
-const destination=params.get("to");
+<script type="module">
 
-if(title){
- document.getElementById("movie").textContent=title;
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyB7ofqBxXT7zvXGFA6kZ42pefCFYn3E8VY",
+ authDomain: "trailer-hub-4u.firebaseapp.com",
+ projectId: "trailer-hub-4u",
+ storageBucket: "trailer-hub-4u.firebasestorage.app",
+ messagingSenderId: "454219538491",
+ appId: "1:454219538491:web:9520f34005f49f42693c1e",
+ measurementId: "G-VGFTQGLCMO"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// CHANNEL LINKS
+const YOUTUBE_LINK =
+"https://youtube.com/@allmovie_4k_an";
+
+const WHATSAPP_LINK =
+"https://whatsapp.com/channel/0029VaDQsKsIt5rte2kUY90X";
+
+// GET MOVIE ID
+const params = new URLSearchParams(window.location.search);
+const movieId = params.get("id");
+
+let movieData = null;
+let waitingForYouTube = false;
+let waitingForWhatsApp = false;
+let sawHidden = false;
+let timerStarted = false;
+
+const youtubePage = document.getElementById("youtubePage");
+const timerPage = document.getElementById("timerPage");
+const whatsappPage = document.getElementById("whatsappPage");
+const moviePage = document.getElementById("moviePage");
+const finalPage = document.getElementById("finalPage");
+const errorPage = document.getElementById("errorPage");
+
+function showPage(page){
+ youtubePage.classList.add("hidden");
+ timerPage.classList.add("hidden");
+ whatsappPage.classList.add("hidden");
+ moviePage.classList.add("hidden");
+ finalPage.classList.add("hidden");
+ errorPage.classList.add("hidden");
+
+ page.classList.remove("hidden");
 }
 
-// PAGE ELEMENTS
-const youtubePage=document.getElementById("youtubePage");
-const timerPage=document.getElementById("timerPage");
-const whatsappPage=document.getElementById("whatsappPage");
-const moviePage=document.getElementById("moviePage");
+// LOAD MOVIE FROM FIRESTORE
+async function loadMovie(){
 
-const timerText=document.getElementById("timer");
-const continueBtn=document.getElementById("continue");
-
-let waitingForYouTube=false;
-let waitingForWhatsApp=false;
-let sawHidden=false;
-let timerStarted=false;
-
-// SAFE MOVIE LINK
-if(destination){
- try{
-  const url=new URL(destination);
-
-  if(url.protocol==="https:" || url.protocol==="http:"){
-   continueBtn.href=url.href;
-   continueBtn.target="_blank";
-  }else{
-   continueBtn.addEventListener("click",e=>{
-    e.preventDefault();
-    alert("यह लिंक मान्य नहीं है।");
-   });
-  }
- }catch(e){
-  continueBtn.addEventListener("click",e=>{
-   e.preventDefault();
-   alert("मूवी लिंक सही नहीं है।");
-  });
+ if(!movieId){
+  showPage(errorPage);
+  document.getElementById("errorMessage").textContent =
+   "इस लिंक में Movie ID नहीं है।";
+  return;
  }
-}else{
- continueBtn.addEventListener("click",e=>{
-  e.preventDefault();
-  alert("अभी इस पोस्ट में मूवी लिंक नहीं जोड़ा गया है।");
- });
+
+ try{
+
+  const movieRef = doc(db,"movies",movieId);
+  const movieSnap = await getDoc(movieRef);
+
+  if(!movieSnap.exists()){
+   showPage(errorPage);
+   document.getElementById("errorMessage").textContent =
+    "यह Movie उपलब्ध नहीं है।";
+   return;
+  }
+
+  movieData = movieSnap.data();
+
+  if(!movieData.movieUrl){
+   showPage(errorPage);
+   document.getElementById("errorMessage").textContent =
+    "इस Movie का WhatsApp Link अभी नहीं जोड़ा गया है।";
+   return;
+  }
+
+  document.getElementById("movieTitle").textContent =
+   movieData.title || "Movie";
+
+  document.getElementById("finalMovieTitle").textContent =
+   movieData.title || "Movie";
+
+  document.getElementById("movieCategory").textContent =
+   movieData.category ? "Category: " + movieData.category : "";
+
+  document.getElementById("movieLanguage").textContent =
+   movieData.language ? "Language: " + movieData.language : "";
+
+  if(movieData.trailerUrl){
+   document.getElementById("trailerButton")
+    .classList.remove("hidden");
+  }
+
+  showPage(youtubePage);
+
+ }catch(error){
+
+  showPage(errorPage);
+
+  document.getElementById("errorMessage").textContent =
+   "Movie Load नहीं हुई: " + error.message;
+ }
 }
 
-// YOUTUBE CLICK
-const youtubeButton=document.querySelector(".youtube");
+loadMovie();
 
-youtubeButton.addEventListener("click",()=>{
- waitingForYouTube=true;
- sawHidden=false;
-});
+// OPEN YOUTUBE
+document.getElementById("youtubeButton").onclick = () => {
 
-// START 5 SECOND TIMER AFTER RETURN
+ waitingForYouTube = true;
+ sawHidden = false;
+
+ window.open(YOUTUBE_LINK,"_blank");
+};
+
+// START TIMER AFTER RETURN
 function startTimer(){
 
  if(timerStarted || !waitingForYouTube) return;
 
- timerStarted=true;
- waitingForYouTube=false;
+ timerStarted = true;
+ waitingForYouTube = false;
+ sawHidden = false;
 
- youtubePage.classList.add("hidden");
- timerPage.classList.remove("hidden");
+ showPage(timerPage);
 
- let seconds=5;
- timerText.textContent=seconds;
+ let seconds = 5;
+ const timerText = document.getElementById("timerText");
+ timerText.textContent = seconds;
 
- const interval=setInterval(()=>{
+ const interval = setInterval(()=>{
+
   seconds--;
-  timerText.textContent=seconds;
+  timerText.textContent = seconds;
 
-  if(seconds<=0){
+  if(seconds <= 0){
+
    clearInterval(interval);
-   timerPage.classList.add("hidden");
-   whatsappPage.classList.remove("hidden");
+   timerStarted = false;
+
+   showPage(whatsappPage);
   }
+
  },1000);
 }
 
-// DETECT RETURN FROM YOUTUBE
-document.addEventListener("visibilitychange",()=>{
+// OPEN WHATSAPP
+document.getElementById("whatsappButton").onclick = () => {
 
- if(document.hidden){
-  if(waitingForYouTube || waitingForWhatsApp){
-   sawHidden=true;
-  }
-  return;
- }
+ waitingForWhatsApp = true;
+ sawHidden = false;
 
- if(sawHidden && waitingForYouTube){
-  startTimer();
- }
+ window.open(WHATSAPP_LINK,"_blank");
+};
 
- if(sawHidden && waitingForWhatsApp){
-  waitingForWhatsApp=false;
-  sawHidden=false;
-  whatsappPage.classList.add("hidden");
-  moviePage.classList.remove("hidden");
- }
+// DETECT RETURN
+function handleReturn(){
 
-});
-
-// ALSO HANDLE BROWSER APP RETURN
-window.addEventListener("blur",()=>{
- if(waitingForYouTube || waitingForWhatsApp){
-  sawHidden=true;
- }
-});
-
-window.addEventListener("focus",()=>{
  if(!sawHidden) return;
+
+ sawHidden = false;
 
  if(waitingForYouTube){
   startTimer();
- }else if(waitingForWhatsApp){
-  waitingForWhatsApp=false;
-  sawHidden=false;
-  whatsappPage.classList.add("hidden");
-  moviePage.classList.remove("hidden");
  }
+ else if(waitingForWhatsApp){
+
+  waitingForWhatsApp = false;
+  showPage(moviePage);
+ }
+}
+
+document.addEventListener("visibilitychange",()=>{
+
+ if(document.hidden){
+
+  if(waitingForYouTube || waitingForWhatsApp){
+   sawHidden = true;
+  }
+
+ }else{
+  handleReturn();
+ }
+
 });
 
-// WHATSAPP CLICK
-document.getElementById("whatsappButton")
-.addEventListener("click",()=>{
- waitingForWhatsApp=true;
- sawHidden=false;
+window.addEventListener("blur",()=>{
+
+ if(waitingForYouTube || waitingForWhatsApp){
+  sawHidden = true;
+ }
+
 });
+
+window.addEventListener("focus",handleReturn);
+
+// OPEN TRAILER
+document.getElementById("trailerButton").onclick = () => {
+
+ if(movieData && movieData.trailerUrl){
+  window.open(movieData.trailerUrl,"_blank");
+ }
+};
+
+// CONTINUE TO FINAL PAGE
+document.getElementById("continueButton").onclick = () => {
+
+ if(!movieData || !movieData.movieUrl){
+  alert("Movie Link उपलब्ध नहीं है।");
+  return;
+ }
+
+ showPage(finalPage);
+};
+
+// OPEN MOVIE LINK
+document.getElementById("openMovieButton").onclick = () => {
+
+ if(movieData && movieData.movieUrl){
+  window.open(movieData.movieUrl,"_blank");
+ }else{
+  alert("Movie Link उपलब्ध नहीं है।");
+ }
+};
 
 </script>
-
 </body>
 </html>
-

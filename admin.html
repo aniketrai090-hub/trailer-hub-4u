@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -57,6 +56,23 @@ button{
  overflow-wrap:anywhere;
 }
 .movie p{color:#ccc}
+.movie img{
+ width:100%;
+ max-height:300px;
+ object-fit:contain;
+ border-radius:8px;
+ margin:8px 0;
+ background:#222;
+}
+#posterPreview{
+ width:100%;
+ max-height:300px;
+ object-fit:contain;
+ display:none;
+ margin:10px 0;
+ border-radius:8px;
+ background:#222;
+}
 .hidden{display:none}
 #message,#loginMessage{color:#ffb4b4}
 small{color:#aaa}
@@ -86,6 +102,11 @@ small{color:#aaa}
 
 <input id="movieUrl" type="url"
 placeholder="WhatsApp Movie Post Link">
+
+<input id="posterUrl" type="url"
+placeholder="Movie Poster Image URL">
+
+<img id="posterPreview" alt="Poster Preview">
 
 <input id="trailerUrl" type="url"
 placeholder="YouTube Trailer Link (Optional)">
@@ -172,8 +193,45 @@ const db = getFirestore(app);
 const loginBox = document.getElementById("loginBox");
 const adminBox = document.getElementById("adminBox");
 const message = document.getElementById("message");
+const posterPreview = document.getElementById("posterPreview");
 
 let editingId = null;
+
+// POSTER LIVE PREVIEW
+
+document.getElementById("posterUrl").addEventListener("input", () => {
+
+ const url = document.getElementById("posterUrl").value.trim();
+
+ if(!url){
+  posterPreview.style.display = "none";
+  posterPreview.removeAttribute("src");
+  return;
+ }
+
+ try{
+  const parsed = new URL(url);
+
+  if(parsed.protocol !== "https:"){
+   throw new Error("Invalid URL");
+  }
+
+  posterPreview.onerror = () => {
+   posterPreview.style.display = "none";
+  };
+
+  posterPreview.onload = () => {
+   posterPreview.style.display = "block";
+  };
+
+  posterPreview.src = url;
+
+ }catch(error){
+  posterPreview.style.display = "none";
+ }
+});
+
+// ADMIN LOGIN
 
 document.getElementById("loginBtn").onclick = async () => {
 
@@ -217,10 +275,13 @@ onAuthStateChanged(auth, async (user) => {
  }
 });
 
+// ADD / UPDATE MOVIE
+
 document.getElementById("saveBtn").onclick = async () => {
 
  const title = document.getElementById("title").value.trim();
  const movieUrl = document.getElementById("movieUrl").value.trim();
+ const posterUrl = document.getElementById("posterUrl").value.trim();
  const trailerUrl = document.getElementById("trailerUrl").value.trim();
  const category = document.getElementById("category").value;
  const language = document.getElementById("language").value;
@@ -239,6 +300,14 @@ document.getElementById("saveBtn").onclick = async () => {
    throw new Error("WhatsApp Link HTTPS होना चाहिए।");
   }
 
+  if(posterUrl){
+   const posterLink = new URL(posterUrl);
+
+   if(posterLink.protocol !== "https:"){
+    throw new Error("Poster Link HTTPS होना चाहिए।");
+   }
+  }
+
   if(trailerUrl){
    const trailerLink = new URL(trailerUrl);
 
@@ -250,6 +319,7 @@ document.getElementById("saveBtn").onclick = async () => {
   const movieData = {
    title,
    movieUrl,
+   posterUrl,
    trailerUrl,
    category,
    language
@@ -278,6 +348,8 @@ document.getElementById("saveBtn").onclick = async () => {
  }
 };
 
+// LOAD MOVIES
+
 async function loadMovies(){
 
  const list = document.getElementById("movieList");
@@ -303,6 +375,18 @@ async function loadMovies(){
    const name = document.createElement("h3");
    name.textContent = data.title || "Untitled Movie";
 
+   if(data.posterUrl){
+
+    const poster = document.createElement("img");
+    poster.src = data.posterUrl;
+    poster.alt = data.title || "Movie Poster";
+    poster.onerror = () => {
+     poster.alt = "Poster Load नहीं हुआ";
+    };
+
+    box.append(poster);
+   }
+
    const details = document.createElement("p");
    details.textContent =
     "Category: " + (data.category || "Not Set") +
@@ -317,7 +401,7 @@ async function loadMovies(){
    link.onclick = async () => {
 
     const url =
-     "https://aniketrai090-hub.github.io/trailer-hub-4u/?id=" +
+     "https://aniketraj090-hub.github.io/trailer-hub-4u/?id=" +
      encodeURIComponent(item.id);
 
     try {
@@ -338,9 +422,17 @@ async function loadMovies(){
 
     document.getElementById("title").value = data.title || "";
     document.getElementById("movieUrl").value = data.movieUrl || "";
+    document.getElementById("posterUrl").value = data.posterUrl || "";
     document.getElementById("trailerUrl").value = data.trailerUrl || "";
     document.getElementById("category").value = data.category || "";
     document.getElementById("language").value = data.language || "";
+
+    if(data.posterUrl){
+     posterPreview.src = data.posterUrl;
+     posterPreview.style.display = "block";
+    }else{
+     posterPreview.style.display = "none";
+    }
 
     document.getElementById("formTitle").textContent = "Edit Movie";
     document.getElementById("saveBtn").textContent = "UPDATE MOVIE";
@@ -375,15 +467,21 @@ async function loadMovies(){
  }
 }
 
+// CLEAR FORM
+
 function clearForm(){
 
  editingId = null;
 
  document.getElementById("title").value = "";
  document.getElementById("movieUrl").value = "";
+ document.getElementById("posterUrl").value = "";
  document.getElementById("trailerUrl").value = "";
  document.getElementById("category").value = "";
  document.getElementById("language").value = "";
+
+ posterPreview.style.display = "none";
+ posterPreview.removeAttribute("src");
 
  document.getElementById("formTitle").textContent = "Add New Movie";
  document.getElementById("saveBtn").textContent = "ADD MOVIE";

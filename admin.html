@@ -3,102 +3,169 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TRAILER HUB 4U - Admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>TRAILER HUB 4U | AK PREMIUM ADMIN</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080810;color:#fff;
- font-family:Arial,sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --gold:#f5c542;
+ --red:#e50914;
+ --bg:#080808;
+ --card:#151515;
 }
-body:before{
- content:"AK PREMIUM";
- position:fixed;inset:40% 0 auto;
- text-align:center;font-size:clamp(40px,10vw,100px);
- font-weight:900;letter-spacing:8px;
- color:rgba(255,255,255,.025);
- pointer-events:none;z-index:-1;
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ padding-bottom:30px;
 }
 header{
- padding:18px;text-align:center;
- background:linear-gradient(110deg,#160b29,#350d20,#100d24);
- border-bottom:1px solid #64204f;
+ text-align:center;
+ padding:22px 10px;
+ background:linear-gradient(90deg,#090909,#241000,#090909);
+ border-bottom:1px solid #69501a;
 }
-header h2{margin:0;color:#ff426d}
-header p{margin:6px 0 0;color:#aaa;font-size:12px}
-.container{max-width:950px;margin:auto;padding:15px}
+.logo{
+ color:var(--gold);
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+.logo span{color:var(--red)}
+header p{
+ font-size:11px;
+ color:#aaa;
+ margin-top:7px;
+}
+.container{
+ width:94%;
+ max-width:950px;
+ margin:22px auto;
+}
 .panel{
- background:#12121e;border:1px solid #30243e;
- padding:17px;border-radius:14px;margin-bottom:18px;
- box-shadow:0 5px 25px #0008;
+ background:#15151e;
+ border:1px solid #30303b;
+ border-radius:12px;
+ padding:18px;
+ margin-bottom:18px;
 }
-h3{color:#ff527a;margin-top:0}
+h2{
+ color:var(--gold);
+ font-size:19px;
+ margin-bottom:17px;
+}
+label{
+ display:block;
+ font-size:12px;
+ color:#ccc;
+ margin:13px 0 7px;
+}
 input,select,textarea{
- width:100%;padding:12px;margin:7px 0 13px;
- background:#090913;color:white;
- border:1px solid #39314b;border-radius:8px;
- outline:none;font-size:14px;
+ width:100%;
+ padding:13px;
+ background:#090909;
+ border:1px solid #454545;
+ color:white;
+ border-radius:7px;
+ outline:none;
+ font-size:14px;
 }
-input:focus,textarea:focus,select:focus{
- border-color:#c23bff;
+input:focus,select:focus,textarea:focus{
+ border-color:var(--gold);
 }
-textarea{min-height:75px;resize:vertical}
-label{font-size:13px;color:#c9b8d8}
-.grid{
- display:grid;grid-template-columns:1fr 1fr;gap:8px;
-}
+textarea{min-height:85px;resize:vertical}
 button{
- border:0;border-radius:8px;padding:11px 14px;
- color:white;background:#7c27c7;
- font-weight:bold;cursor:pointer;margin:3px;
+ border:0;
+ border-radius:7px;
+ padding:12px 16px;
+ cursor:pointer;
+ font-weight:bold;
 }
-button:hover{filter:brightness(1.2)}
-.red{background:#d72c53}
-.green{background:#168c62}
-.gray{background:#454454}
-.blue{background:#285bb5}
-button:disabled{opacity:.5}
-#message{font-size:13px;color:#ff9ab0;margin:10px 0}
+.primary{
+ background:var(--red);
+ color:white;
+}
+.gold{
+ background:var(--gold);
+ color:#111;
+}
+.green{background:#087c43;color:white}
+.blue{background:#145b99;color:white}
+.gray{background:#444;color:white}
+.red{background:#a60000;color:white}
+.full{width:100%;margin-top:14px}
+.hidden{display:none!important}
+.message{
+ margin-top:12px;
+ font-size:13px;
+ overflow-wrap:anywhere;
+ color:var(--gold);
+ line-height:1.5;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
 .movie{
- background:#1a1826;border:1px solid #39304a;
- padding:12px;border-radius:12px;margin:12px 0;
- display:flex;gap:12px;align-items:center;
+ display:flex;
+ gap:12px;
+ padding:12px;
+ border:1px solid #333;
+ background:#101010;
+ border-radius:9px;
+ margin-top:12px;
 }
 .movie img{
- width:85px;height:115px;object-fit:cover;
- border-radius:7px;background:#080810;
+ width:90px;
+ height:125px;
+ object-fit:cover;
+ background:#222;
+ border-radius:6px;
 }
 .movie-info{flex:1;min-width:0}
-.movie-info h4{margin:0 0 7px;color:#ff6588}
-.small{font-size:12px;color:#aaa;line-height:1.7}
-.actions{margin-top:8px}
-#posterPreview{
- display:none;width:100px;max-height:140px;
- object-fit:cover;border-radius:8px;margin:5px 0 12px;
+.movie-info h3{
+ color:var(--gold);
+ font-size:15px;
+ margin-bottom:7px;
+ overflow-wrap:anywhere;
 }
-.hidden{display:none!important}
-.section-title{
- color:#d69bff;font-size:14px;
- border-bottom:1px solid #352541;
- padding-bottom:7px;margin-top:18px;
-}
+.small{font-size:11px;color:#aaa;line-height:1.7}
 .stats{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:7px;margin-top:10px;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:5px;
+ margin:10px 0;
 }
 .stat{
- background:#11101c;padding:9px 4px;
- border-radius:8px;text-align:center;
- border:1px solid #30283c;
+ background:#202020;
+ padding:7px 3px;
+ text-align:center;
+ border-radius:5px;
+ font-size:11px;
 }
-.stat b{display:block;color:#ff7094;font-size:18px}
-.stat span{font-size:10px;color:#aaa}
+.stat b{display:block;color:var(--gold);font-size:14px}
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+}
+.actions button{font-size:10px;padding:9px}
+.preview{
+ width:100%;
+ max-height:160px;
+ object-fit:contain;
+ margin-top:10px;
+ display:none;
+ background:#090909;
+}
 @media(max-width:550px){
  .grid{grid-template-columns:1fr}
- .movie{align-items:flex-start}
- .movie img{width:72px;height:100px}
- .stats{grid-template-columns:repeat(2,1fr)}
+ .movie img{width:75px;height:110px}
+ .panel{padding:13px}
 }
 </style>
 </head>
@@ -106,38 +173,46 @@ button:disabled{opacity:.5}
 <body>
 
 <header>
- <h2>TRAILER HUB 4U</h2>
- <p>PREMIUM ADMIN CONTROL PANEL</p>
+ <div class="logo">TRAILER <span>HUB</span> 4U</div>
+ <p>AK PREMIUM ADMIN CONTROL PANEL</p>
 </header>
 
 <div class="container">
 
 <!-- LOGIN -->
-<div class="panel" id="loginBox">
- <h3>Admin Login</h3>
+<section id="loginBox" class="panel">
+ <h2>🔐 Admin Login</h2>
+
  <label>Email Address</label>
- <input id="email" type="email" placeholder="Admin Email">
+ <input id="email" type="email"
+ placeholder="Enter Admin Email"
+ autocomplete="username">
+
  <label>Password</label>
- <input id="password" type="password" placeholder="Password">
- <button class="green" id="loginBtn">LOGIN</button>
- <div id="loginMessage"></div>
-</div>
+ <input id="password" type="password"
+ placeholder="Enter Password"
+ autocomplete="current-password">
+
+ <button id="loginBtn" class="primary full">LOGIN</button>
+ <p id="loginMessage" class="message"></p>
+</section>
 
 <!-- ADMIN -->
-<div id="adminPanel" class="hidden">
+<section id="adminPanel" class="hidden">
 
  <div class="panel">
-  <h3 id="formTitle">➕ Add New Movie</h3>
+  <h2>🎬 Movie Management</h2>
+  <button id="logoutBtn" class="red">LOGOUT</button>
+  <button id="newBtn" class="gold">+ NEW MOVIE</button>
+  <p id="message" class="message"></p>
+ </div>
+
+ <!-- MOVIE FORM -->
+ <div class="panel">
+  <h2 id="formTitle">➕ Add New Movie</h2>
 
   <label>Movie Name *</label>
-  <input id="title" placeholder="Movie का नाम">
-
-  <label>Poster Direct Image URL</label>
-  <input id="posterUrl" placeholder="https://i.postimg.cc/...jpg">
-  <img id="posterPreview" alt="Poster Preview">
-
-  <label>Movie Description</label>
-  <textarea id="description" placeholder="Movie की जानकारी लिखें"></textarea>
+  <input id="title" placeholder="Enter Movie Name">
 
   <div class="grid">
    <div>
@@ -146,8 +221,9 @@ button:disabled{opacity:.5}
      <option>Hollywood</option>
      <option>Bollywood</option>
      <option>South</option>
-     <option>Dubbed</option>
      <option>Bhojpuri</option>
+     <option>Punjabi</option>
+     <option>Hindi Dubbed</option>
      <option>Other</option>
     </select>
    </div>
@@ -157,150 +233,225 @@ button:disabled{opacity:.5}
      <option>Hindi</option>
      <option>English</option>
      <option>Hindi Dubbed</option>
-     <option>Tamil</option>
      <option>Telugu</option>
-     <option>Other</option>
+     <option>Tamil</option>
+     <option>Bhojpuri</option>
+     <option>Punjabi</option>
+     <option>Multi Audio</option>
     </select>
    </div>
   </div>
 
-  <div class="section-title">DOWNLOAD LINKS</div>
+  <label>Poster Image Direct URL</label>
+  <input id="posterUrl" placeholder="https://i.postimg.cc/...">
+  <img id="posterPreview" class="preview" alt="Poster Preview">
+
+  <label>Movie Description</label>
+  <textarea id="description"
+   placeholder="Movie की जानकारी लिखें..."></textarea>
+
+  <h2 style="margin-top:25px">⬇ Download Quality Links</h2>
+
   <label>4K Download Link</label>
-  <input id="link4k" type="url" placeholder="https://...">
+  <input id="link4k" placeholder="4K URL">
+
   <label>1080p Download Link</label>
-  <input id="link1080p" type="url" placeholder="https://...">
+  <input id="link1080p" placeholder="1080p URL">
+
   <label>720p Download Link</label>
-  <input id="link720p" type="url" placeholder="https://...">
+  <input id="link720p" placeholder="720p URL">
+
   <label>480p Download Link</label>
-  <input id="link480p" type="url" placeholder="https://...">
+  <input id="link480p" placeholder="480p URL">
 
-  <div class="section-title">YOUTUBE LINKS</div>
+  <label>Other / Main Movie Link</label>
+  <input id="movieUrl" placeholder="WhatsApp / Movie URL">
+
+  <h2 style="margin-top:25px">▶ YouTube Trailer & Shorts</h2>
+
   <label>YouTube Trailer Link</label>
-  <input id="trailerUrl" type="url" placeholder="https://youtube.com/...">
-  <label>YouTube Shorts Link 1</label>
-  <input id="shortUrl1" type="url" placeholder="https://youtube.com/shorts/...">
-  <label>YouTube Shorts Link 2</label>
-  <input id="shortUrl2" type="url" placeholder="https://youtube.com/shorts/...">
-  <label>YouTube Shorts Link 3</label>
-  <input id="shortUrl3" type="url" placeholder="https://youtube.com/shorts/...">
+  <input id="trailerUrl" placeholder="YouTube Video URL">
 
-  <div class="section-title">OTHER / LEGACY LINK</div>
-  <label>WhatsApp / Movie Link (पुराने सिस्टम के लिए)</label>
-  <input id="movieUrl" type="url" placeholder="https://...">
+  <label>Short Video 1</label>
+  <input id="shortUrl1" placeholder="Short URL">
 
-  <div id="message"></div>
-  <button class="green" id="saveBtn">SAVE MOVIE</button>
-  <button class="gray hidden" id="cancelBtn">CANCEL EDIT</button>
+  <label>Short Video 2</label>
+  <input id="shortUrl2" placeholder="Short URL">
+
+  <label>Short Video 3</label>
+  <input id="shortUrl3" placeholder="Short URL">
+
+  <button id="saveBtn" class="primary full">
+   SAVE MOVIE
+  </button>
+
+  <button id="cancelBtn" class="gray full hidden">
+   CANCEL EDIT
+  </button>
+
+  <p id="formMessage" class="message"></p>
  </div>
 
+ <!-- MOVIE LIST -->
  <div class="panel">
-  <h3>🎬 Movie Management</h3>
-  <input id="searchBox" placeholder="Movie Search करें...">
-  <div id="movieList">Loading Movies...</div>
+  <h2>📚 All Movies</h2>
+  <input id="searchBox" placeholder="🔍 Search Movie...">
+  <div id="movieList">
+   Loading Movies...
+  </div>
  </div>
 
- <button class="red" id="logoutBtn">LOGOUT</button>
-</div>
+</section>
 </div>
 
 <script type="module">
-import { initializeApp }
+
+import {initializeApp}
  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getFirestore,collection,doc,addDoc,getDocs,
+ updateDoc,deleteDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 import {
  getAuth,signInWithEmailAndPassword,
  onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-import {
- getFirestore,collection,addDoc,getDocs,doc,
- updateDoc,deleteDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+/* FIREBASE CONFIG - YOUR EXISTING WEB APP */
 
-/* अपनी पुरानी Firebase Config यहां डालें */
 const firebaseConfig = {
- apiKey: "PASTE_YOUR_API_KEY",
- authDomain: "trailer-hub-4u.firebaseapp.com",
- projectId: "trailer-hub-4u",
- storageBucket: "PASTE_YOUR_STORAGE_BUCKET",
- messagingSenderId: "PASTE_YOUR_SENDER_ID",
- appId: "PASTE_YOUR_APP_ID"
+ apiKey:"AIzaSyB7ofqBxXT7zvXGFA6kZ42pefCFYn3E8VY",
+ authDomain:"trailer-hub-4u.firebaseapp.com",
+ projectId:"trailer-hub-4u",
+ storageBucket:"trailer-hub-4u.firebasestorage.app",
+ messagingSenderId:"454219538491",
+ appId:"1:454219538491:web:9520f34005f49f42693c1e",
+ measurementId:"G-VGFTQGLCMO"
 };
 
 const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
 const db=getFirestore(app);
-
-let editingId=null;
-let allMovies=[];
+const auth=getAuth(app);
 
 const $=id=>document.getElementById(id);
 
+let allMovies=[];
+let editingId=null;
+
 function safe(value=""){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
- })[c]);
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
 function validUrl(value){
- if(!value)return true;
+ if(!value.trim())return true;
  try{
   const u=new URL(value);
-  return u.protocol==="https:"||u.protocol==="http:";
- }catch{return false;}
+  return ["https:","http:"].includes(u.protocol);
+ }catch{return false}
+}
+
+function getFormData(){
+ return {
+  title:$("title").value.trim(),
+  category:$("category").value,
+  language:$("language").value,
+  posterUrl:$("posterUrl").value.trim(),
+  description:$("description").value.trim(),
+  link4k:$("link4k").value.trim(),
+  link1080p:$("link1080p").value.trim(),
+  link720p:$("link720p").value.trim(),
+  link480p:$("link480p").value.trim(),
+  movieUrl:$("movieUrl").value.trim(),
+  trailerUrl:$("trailerUrl").value.trim(),
+  shortUrl1:$("shortUrl1").value.trim(),
+  shortUrl2:$("shortUrl2").value.trim(),
+  shortUrl3:$("shortUrl3").value.trim()
+ };
 }
 
 function fields(){
  return [
-  "title","posterUrl","description","category","language",
-  "link4k","link1080p","link720p","link480p",
-  "trailerUrl","shortUrl1","shortUrl2","shortUrl3","movieUrl"
+  "posterUrl","link4k","link1080p","link720p",
+  "link480p","movieUrl","trailerUrl",
+  "shortUrl1","shortUrl2","shortUrl3"
  ];
-}
-
-function getFormData(){
- const data={};
- fields().forEach(id=>{
-  data[id]=$(id).value.trim();
- });
- return data;
-}
-
-function fillForm(data){
- fields().forEach(id=>{
-  $(id).value=data[id]||"";
- });
- $("posterPreview").src=data.posterUrl||"";
- $("posterPreview").style.display=data.posterUrl?"block":"none";
 }
 
 function clearForm(){
  editingId=null;
- fields().forEach(id=>$(id).value="");
+
+ [
+ "title","posterUrl","description",
+ "link4k","link1080p","link720p","link480p",
+ "movieUrl","trailerUrl","shortUrl1","shortUrl2","shortUrl3"
+ ].forEach(id=>$(id).value="");
+
  $("posterPreview").style.display="none";
  $("formTitle").textContent="➕ Add New Movie";
  $("saveBtn").textContent="SAVE MOVIE";
  $("cancelBtn").classList.add("hidden");
- $("message").textContent="";
+ $("formMessage").textContent="";
 }
 
-$("posterUrl").addEventListener("input",()=>{
+function fillForm(m){
+ $("title").value=m.title||"";
+ $("category").value=m.category||"Other";
+ $("language").value=m.language||"Hindi";
+
+ [
+ "posterUrl","description","link4k","link1080p",
+ "link720p","link480p","movieUrl","trailerUrl",
+ "shortUrl1","shortUrl2","shortUrl3"
+ ].forEach(id=>$(id).value=m[id]||"");
+
+ updatePosterPreview();
+}
+
+function updatePosterPreview(){
  const url=$("posterUrl").value.trim();
- $("posterPreview").src=url;
- $("posterPreview").style.display=validUrl(url)&&url?"block":"none";
-});
+ const preview=$("posterPreview");
+
+ if(validUrl(url)&&url){
+  preview.src=url;
+  preview.style.display="block";
+ }else{
+  preview.style.display="none";
+ }
+}
+
+$("posterUrl").addEventListener("input",updatePosterPreview);
+
+/* LOGIN */
 
 $("loginBtn").onclick=async()=>{
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ if(!email||!password){
+  $("loginMessage").textContent="Email और Password भरें।";
+  return;
+ }
+
+ $("loginBtn").disabled=true;
  $("loginMessage").textContent="Logging in...";
+
  try{
-  await signInWithEmailAndPassword(
-   auth,$("email").value.trim(),$("password").value
-  );
+  await signInWithEmailAndPassword(auth,email,password);
+  $("loginMessage").textContent="Login Successful!";
  }catch(e){
-  $("loginMessage").textContent="Login Error: "+e.message;
+  $("loginMessage").textContent=
+   "Login Error: "+e.code+" - "+e.message;
+ }finally{
+  $("loginBtn").disabled=false;
  }
 };
+
+/* AUTH CHECK */
 
 onAuthStateChanged(auth,async user=>{
  if(user){
@@ -313,28 +464,30 @@ onAuthStateChanged(auth,async user=>{
  }
 });
 
+/* SAVE / UPDATE */
+
 $("saveBtn").onclick=async()=>{
  const data=getFormData();
 
  if(!data.title){
-  $("message").textContent="Movie Name जरूरी है।";
+  $("formMessage").textContent="Movie Name जरूरी है।";
   return;
  }
 
  for(const id of fields()){
   if(!validUrl(data[id])){
-   $("message").textContent="गलत URL: "+id;
+   $("formMessage").textContent="गलत URL: "+id;
    return;
   }
  }
 
  $("saveBtn").disabled=true;
- $("message").textContent="Saving...";
+ $("formMessage").textContent="Saving...";
 
  try{
   if(editingId){
    await updateDoc(doc(db,"movies",editingId),data);
-   $("message").textContent="Movie Updated Successfully!";
+   $("formMessage").textContent="Movie Updated Successfully!";
   }else{
    await addDoc(collection(db,"movies"),{
     ...data,
@@ -345,32 +498,40 @@ $("saveBtn").onclick=async()=>{
     downloadClicks:0,
     createdAt:serverTimestamp()
    });
-   $("message").textContent="Movie Added Successfully!";
+   $("formMessage").textContent="Movie Added Successfully!";
   }
 
   clearForm();
   await loadMovies();
 
  }catch(e){
-  $("message").textContent="Error: "+e.message;
+  $("formMessage").textContent="Error: "+e.message;
  }finally{
   $("saveBtn").disabled=false;
  }
 };
 
+/* LOAD MOVIES */
+
 async function loadMovies(){
  $("movieList").textContent="Loading...";
+
  try{
   const snap=await getDocs(collection(db,"movies"));
-  allMovies=snap.docs.map(d=>({id:d.id,...d.data()}));
+  allMovies=snap.docs.map(d=>({
+   id:d.id,...d.data()
+  }));
   renderMovies();
  }catch(e){
   $("movieList").textContent="Error: "+e.message;
  }
 }
 
+/* RENDER MOVIES */
+
 function renderMovies(){
  const query=$("searchBox").value.toLowerCase();
+
  const movies=allMovies.filter(m=>
   (m.title||"").toLowerCase().includes(query)
  );
@@ -385,17 +546,19 @@ function renderMovies(){
   <img src="${safe(m.posterUrl||m.poster||"")}"
    onerror="this.style.visibility='hidden'">
   <div class="movie-info">
-   <h4>${safe(m.title||"Untitled")}</h4>
+   <h3>${safe(m.title||"Untitled")}</h3>
    <div class="small">
     ${safe(m.category||"")} • ${safe(m.language||"")}<br>
     Status: ${m.published===false?"Unpublished":"Published"}
    </div>
+
    <div class="stats">
-    <div class="stat"><b>${Number(m.views)||0}</b><span>Views</span></div>
-    <div class="stat"><b>${Number(m.likes)||0}</b><span>Likes</span></div>
-    <div class="stat"><b>${Number(m.comments)||0}</b><span>Comments</span></div>
-    <div class="stat"><b>${Number(m.downloadClicks)||0}</b><span>Downloads</span></div>
+    <div class="stat"><b>${Number(m.views)||0}</b>Views</div>
+    <div class="stat"><b>${Number(m.likes)||0}</b>Likes</div>
+    <div class="stat"><b>${Number(m.comments)||0}</b>Comments</div>
+    <div class="stat"><b>${Number(m.downloadClicks)||0}</b>Downloads</div>
    </div>
+
    <div class="actions">
     <button class="blue" data-action="edit" data-id="${safe(m.id)}">EDIT</button>
     <button class="green" data-action="preview" data-id="${safe(m.id)}">PREVIEW</button>
@@ -407,6 +570,8 @@ function renderMovies(){
   </div>
  </div>`).join("");
 }
+
+/* MOVIE ACTIONS */
 
 $("movieList").addEventListener("click",async e=>{
  const btn=e.target.closest("button[data-action]");
@@ -427,7 +592,8 @@ $("movieList").addEventListener("click",async e=>{
  }
 
  if(action==="preview"){
-  const url=location.origin+location.pathname.replace(/admin\.html$/,"")+"?id="+encodeURIComponent(id);
+  const url=location.origin+location.pathname
+   .replace(/admin\.html$/,"")+"?id="+encodeURIComponent(id);
   window.open(url,"_blank");
  }
 
@@ -437,26 +603,44 @@ $("movieList").addEventListener("click",async e=>{
     published:movie.published===false
    });
    await loadMovies();
-  }catch(err){alert(err.message);}
+  }catch(err){alert(err.message)}
  }
 
  if(action==="delete"){
   if(!confirm("क्या यह Movie Delete करनी है?"))return;
+
   try{
    await deleteDoc(doc(db,"movies",id));
    if(editingId===id)clearForm();
    await loadMovies();
-  }catch(err){alert(err.message);}
+   alert("Movie Deleted Successfully!");
+  }catch(err){alert(err.message)}
  }
 });
 
+/* SEARCH */
+
 $("searchBox").addEventListener("input",renderMovies);
+
+/* CANCEL / NEW */
+
 $("cancelBtn").onclick=clearForm;
+$("newBtn").onclick=()=>{
+ clearForm();
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+
+/* LOGOUT */
 
 $("logoutBtn").onclick=async()=>{
- await signOut(auth);
- clearForm();
+ try{
+  await signOut(auth);
+  clearForm();
+ }catch(e){
+  alert(e.message);
+ }
 };
+
 </script>
 </body>
 </html>

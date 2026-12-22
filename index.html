@@ -874,4 +874,196 @@ $("likeBtn").addEventListener("click",async()=>{
  if(localStorage.getItem(key)==="1")return;
 
  $("likeBtn").disabled=true;
- $("likeBtn").textC
+ 
+$("likeBtn").addEventListener("click",async()=>{
+ if(!currentMovie)return;
+ const key="th4u_like_"+currentMovie.id;
+ if(localStorage.getItem(key)==="1")return;
+
+ $("likeBtn").disabled=true;
+ $("likeBtn").textContent="❤️ Liked";
+
+ try{
+  await updateDoc(doc(db,"movies",currentMovie.id),{
+   likes:increment(1)
+  });
+  currentMovie.likes=(currentMovie.likes||0)+1;
+  $("likesCount").textContent=currentMovie.likes;
+  localStorage.setItem(key,"1");
+ }catch(e){
+  console.error(e);
+  $("likeBtn").disabled=false;
+  $("likeBtn").textContent="❤️ Like";
+  alert("Like सेव नहीं हुआ। दोबारा कोशिश करें।");
+ }
+});
+
+$("shareBtn").addEventListener("click",async()=>{
+ if(!currentMovie)return;
+ const url=location.origin+location.pathname+"?id="+encodeURIComponent(currentMovie.id);
+ try{
+  if(navigator.share){
+   await navigator.share({title:currentMovie.title,text:"Watch on TRAILER HUB 4U",url});
+  }else{
+   await navigator.clipboard.writeText(url);
+   alert("Movie Link Copy हो गया!");
+  }
+ }catch(e){console.log(e)}
+});
+
+$("backBtn").addEventListener("click",()=>{
+ history.pushState({home:true},"",location.pathname);
+ setPage(false);
+});
+
+window.addEventListener("popstate",()=>{
+ const id=new URLSearchParams(location.search).get("id");
+ if(id)openMovie(id,false);
+ else setPage(false);
+});
+
+/* FOLLOW SYSTEM */
+$("subscribeBtn").addEventListener("click",()=>{
+ $("continueBtn").disabled=false;
+ $("continueBtn").style.background="#b58a00";
+ $("timerText").textContent="अब Continue दबाएँ";
+});
+
+$("continueBtn").addEventListener("click",()=>{
+ if($("continueBtn").disabled)return;
+
+ $("continueBtn").disabled=true;
+ let seconds=5;
+ $("timerText").textContent="कृपया प्रतीक्षा करें: "+seconds;
+
+ clearInterval(timerInterval);
+ timerInterval=setInterval(()=>{
+  seconds--;
+  $("timerText").textContent="कृपया प्रतीक्षा करें: "+seconds;
+
+  if(seconds<=0){
+   clearInterval(timerInterval);
+   $("timerText").textContent="अब WhatsApp Channel Follow करें";
+   $("whatsappBtn").style.display="block";
+  }
+ },1000);
+});
+
+$("whatsappBtn").addEventListener("click",()=>{
+ $("activateBtn").style.display="block";
+});
+
+$("activateBtn").addEventListener("click",()=>{
+ downloadUnlocked=true;
+ $("qualityGrid").querySelectorAll("a").forEach(a=>{
+  a.style.pointerEvents="auto";
+  a.style.opacity="1";
+ });
+ $("timerText").textContent="✅ Download Links Activated";
+});
+
+/* COMMENTS */
+async function loadComments(movieId){
+ const list=$("commentList");
+ list.innerHTML='<p style="color:#aaa">Comments loading...</p>';
+
+ try{
+  const q=query(
+   collection(db,"movies",movieId,"comments"),
+   orderBy("createdAt","desc"),
+   limit(50)
+  );
+  const snap=await getDocs(q);
+
+  $("commentsCount").textContent=snap.size;
+
+  if(snap.empty){
+   list.innerHTML='<p style="color:#aaa">अभी कोई Comment नहीं है।</p>';
+   return;
+  }
+
+  list.innerHTML=snap.docs.map(d=>{
+   const c=d.data();
+   return `<div class="comment-item">
+    <strong>${escapeHTML(c.name||"User")}</strong>
+    <p>${escapeHTML(c.text||"")}</p>
+   </div>`;
+  }).join("");
+ }catch(e){
+  console.error("Comments error:",e);
+  list.innerHTML='<p style="color:#f77">Comments लोड नहीं हुए।</p>';
+ }
+}
+
+$("sendComment").addEventListener("click",async()=>{
+ if(!currentMovie)return;
+
+ const name=$("commentName").value.trim();
+ const message=$("commentText").value.trim();
+
+ if(!name||!message){
+  alert("अपना नाम और Comment लिखें।");
+  return;
+ }
+
+ $("sendComment").disabled=true;
+
+ try{
+  await addDoc(collection(db,"movies",currentMovie.id,"comments"),{
+   name:name,
+   text:message,
+   createdAt:serverTimestamp()
+  });
+
+  await updateDoc(doc(db,"movies",currentMovie.id),{
+   comments:increment(1)
+  });
+
+  $("commentName").value="";
+  $("commentText").value="";
+  await loadComments(currentMovie.id);
+  alert("Comment पोस्ट हो गया!");
+ }catch(e){
+  console.error(e);
+  alert("Comment सेव नहीं हुआ। Firebase Rules जाँचें।");
+ }finally{
+  $("sendComment").disabled=false;
+ }
+});
+
+/* FIREBASE MOVIES LOADER */
+$("movieGrid").innerHTML='<div class="empty">Movies loading...</div>';
+
+onSnapshot(
+ collection(db,"movies"),
+ snapshot=>{
+  movies=snapshot.docs.map(d=>({
+   id:d.id,
+   ...d.data()
+  })).filter(m=>m.published!==false);
+
+  movies.sort((a,b)=>{
+   const ta=a.createdAt?.toMillis?.()||0;
+   const tb=b.createdAt?.toMillis?.()||0;
+   return tb-ta;
+  });
+
+  renderMovies();
+
+  const id=new URLSearchParams(location.search).get("id");
+  if(id&&movies.some(m=>m.id===id)){
+   openMovie(id,false);
+  }
+ },
+ error=>{
+  console.error("FIREBASE MOVIES ERROR:",error);
+  $("movieGrid").innerHTML=
+   '<div class="empty error">⚠️ Movies लोड नहीं हुईं।<br>'+
+   escapeHTML(error.code||"Firebase Error")+
+   '<br>'+escapeHTML(error.message||"")+'</div>';
+ }
+);
+
+</script>
+</body>
+</html>
